@@ -1,0 +1,17 @@
+{
+  "name": "Bina Trust (Foundry + Node)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "postCreateCommand": "curl -L https://foundry.paradigm.xyz | bash && ~/.foundry/bin/foundryup",
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/vscode/.foundry/bin"
+  },
+  "forwardPorts": [5173, 8545],
+  "customizations": {
+    "vscode": {
+      "extensions": ["JuanBlanco.solidity"]
+    }
+  }
+}
