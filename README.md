@@ -1,4 +1,4 @@
-# ბინა ნდობით · Bina Trust
+# BinaKey · ბინა ნდობით
 
 **A milestone escrow for off-plan apartments.**
 

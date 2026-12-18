@@ -1,5 +1,5 @@
 {
-  "name": "Bina Trust (Foundry + Node)",
+  "name": "BinaKey (Foundry + Node)",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
     "ghcr.io/devcontainers/features/node:1": { "version": "22" },

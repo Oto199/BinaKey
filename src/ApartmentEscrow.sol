@@ -8,7 +8,7 @@ import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol
 import {IApartmentEscrow} from "./IApartmentEscrow.sol";
 import {ReservationNFT} from "./ReservationNFT.sol";
 
-/// @title ApartmentEscrow — ბინა ნდობით (Bina Trust)
+/// @title ApartmentEscrow — BinaKey (ბინა ნდობით)
 /// @notice A milestone escrow for ONE off-plan building.
 ///         Buyers pay into this contract, not to the developer. Money is released
 ///         stage by stage (foundation, frame, roof, keys) only when:

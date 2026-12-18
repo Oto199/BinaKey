@@ -7,7 +7,7 @@ import {ApartmentEscrow} from "../src/ApartmentEscrow.sol";
 import {ReservationNFT} from "../src/ReservationNFT.sol";
 import {TestGEL} from "../src/TestGEL.sol";
 
-/// @title DeployBinaTrust — repeatable deployment (Lesson 9 pattern)
+/// @title DeployBinaKey — repeatable deployment (Lesson 9 pattern)
 /// @notice Deploys TestGEL (unless TOKEN is set), the ReservationNFT registry (unless
 ///         NFT is set), one ApartmentEscrow building, and registers it with the NFT.
 ///         The broadcasting account becomes the developer.
@@ -18,13 +18,13 @@ import {TestGEL} from "../src/TestGEL.sol";
 ///      Local dry run:
 ///        anvil
 ///        INSPECTOR=0x70997970C51812dc3A010C7d01b50e0d17dc79C8 \
-///          forge script script/DeployBinaTrust.s.sol --rpc-url http://127.0.0.1:8545
+///          forge script script/DeployBinaKey.s.sol --rpc-url http://127.0.0.1:8545
 ///
 ///      Sepolia, deploy + verify (keystore account, no raw private key):
-///        forge script script/DeployBinaTrust.s.sol \
+///        forge script script/DeployBinaKey.s.sol \
 ///          --rpc-url $SEPOLIA_RPC_URL --account deployer --broadcast \
 ///          --verify --etherscan-api-key $ETHERSCAN_API_KEY
-contract DeployBinaTrust is Script {
+contract DeployBinaKey is Script {
     function run() external returns (IERC20 token, ReservationNFT nft, ApartmentEscrow escrow) {
         address inspector = vm.envAddress("INSPECTOR");
         uint256 salesMinutes = _config("SALES_MINUTES", 7 days / 60);

@@ -6,7 +6,7 @@ import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {ERC165Checker} from "@openzeppelin/contracts/utils/introspection/ERC165Checker.sol";
 import {IApartmentEscrow} from "./IApartmentEscrow.sol";
 
-/// @title ReservationNFT — proof that a buyer reserved a specific apartment
+/// @title ReservationNFT — BinaKey: proof that a buyer reserved a specific apartment
 /// @notice One registry serves every building. Each apartment is one unique token.
 /// @dev Built on the Lesson 8 BackerBadge pattern:
 ///      - token id = keccak256(project, unitId): deterministic, one per apartment
@@ -27,7 +27,7 @@ contract ReservationNFT is ERC721, Ownable {
     mapping(uint256 id => address project) public projectOf;
     mapping(uint256 id => uint256 unitId) public unitOf;
 
-    constructor() ERC721("Bina Trust Reservation", "BINA") Ownable(msg.sender) {}
+    constructor() ERC721("BinaKey Reservation", "BKEY") Ownable(msg.sender) {}
 
     /// @notice Allow `project` to mint reservations. Owner only.
     function addProject(address project) external onlyOwner {
