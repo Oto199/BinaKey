@@ -23,7 +23,7 @@ export function Timeline({ project }: { project?: Project }) {
     },
     ...stages.map((s, i) => {
       let status = "todo";
-      let note = `deadline in ${countdown(s.deadline - now)}`;
+      let note = s.deadline > now ? `deadline in ${countdown(s.deadline - now)}` : "deadline passed";
       if (s.status === 2) {
         status = "done";
         note = "released";
