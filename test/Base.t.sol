@@ -87,8 +87,9 @@ abstract contract BaseTest is Test {
 
     /// @dev Inspector approves the current stage, nobody objects, it is released.
     function _approveAndRelease() internal {
-        vm.prank(inspector);
-        escrow.approveStage(keccak256(abi.encode("report", escrow.currentStage())));
+        bytes32 report = keccak256(abi.encode("report", escrow.currentStage()));
+        vm.prank(inspector); // prank only the next call, so compute the report first
+        escrow.approveStage(report);
         vm.warp(block.timestamp + REVIEW);
         escrow.releaseStage();
     }

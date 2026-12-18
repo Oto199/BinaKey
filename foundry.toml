@@ -19,3 +19,4 @@ runs = 1000
 runs = 256
 depth = 60
 fail_on_revert = false
+show_metrics = true

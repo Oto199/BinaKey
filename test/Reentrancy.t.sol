@@ -76,12 +76,13 @@ contract ReentrancyTest is Test {
         c.nft = nft;
         c.developer = makeAddr("developer");
         c.inspector = makeAddr("inspector");
-        c.goal = 300 ether; // will NOT be reached → project fails → refunds open
+        c.goal = 250 ether; // only 200 will be sold → project fails → refunds open
         c.salesDeadline = block.timestamp + 1 days;
         c.reviewPeriod = 1 days;
-        c.prices = new uint256[](2);
+        c.prices = new uint256[](3);
         c.prices[0] = 100 ether;
         c.prices[1] = 100 ether;
+        c.prices[2] = 100 ether;
         c.stageBps = new uint16[](1);
         c.stageBps[0] = 10_000;
         c.stageDeadlines = new uint64[](1);
@@ -100,7 +101,7 @@ contract ReentrancyTest is Test {
         vm.stopPrank();
 
         vm.warp(c.salesDeadline + 1);
-        escrow.closeSales(); // 200 < 300 goal → Failed
+        escrow.closeSales(); // 200 < 250 goal → Failed
     }
 
     /// The re-entrant refund is stopped: the whole transaction reverts and

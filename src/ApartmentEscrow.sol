@@ -218,7 +218,7 @@ contract ApartmentEscrow is IApartmentEscrow, ERC165, ReentrancyGuard {
     /// @notice Reserve apartment `unitId`. Approve the token for its price first.
     /// @dev Lesson 8, step 3: approve + safeTransferFrom (not the front-runnable
     ///      balance-difference trick). Lesson 7: effects before interactions.
-    function reserve(uint256 unitId) external inState(State.Selling) nonReentrant {
+    function reserve(uint256 unitId) external nonReentrant inState(State.Selling) {
         require(block.timestamp <= salesDeadline, SalesClosed());
         require(unitId < _prices.length, UnknownUnit(unitId));
         require(buyerOf[unitId] == address(0), UnitTaken(unitId, buyerOf[unitId]));
@@ -343,7 +343,7 @@ contract ApartmentEscrow is IApartmentEscrow, ERC165, ReentrancyGuard {
     /// @notice Each buyer pulls their own refund: deposit × locked ÷ total deposits.
     /// @dev No loop over buyers: one reverting buyer can't block everyone (Lesson 7, DoS).
     ///      Checks-effects-interactions AND nonReentrant: either alone stops re-entrancy.
-    function claimRefund() external inState(State.Failed) nonReentrant {
+    function claimRefund() external nonReentrant inState(State.Failed) {
         uint256 deposit = deposits[msg.sender];
         require(deposit > 0, NotABuyer(msg.sender));
         require(!refunded[msg.sender], AlreadyRefunded(msg.sender));

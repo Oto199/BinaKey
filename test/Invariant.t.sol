@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.34;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, console2} from "forge-std/Test.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {ApartmentEscrow} from "../src/ApartmentEscrow.sol";
 import {ReservationNFT} from "../src/ReservationNFT.sol";
@@ -15,6 +15,14 @@ contract Handler is Test {
     address public developer;
     address public inspector;
     address[] public buyers;
+
+    // Ghost counters: prove the fuzzer really reaches every phase.
+    uint256 public reservations;
+    uint256 public releases;
+    uint256 public rejections;
+    uint256 public refunds;
+    uint256 public completions;
+    uint256 public failures;
 
     constructor(ApartmentEscrow _escrow, TestGEL _gel, address _developer, address _inspector) {
         escrow = _escrow;
@@ -30,6 +38,9 @@ contract Handler is Test {
         return buyers[seed % buyers.length];
     }
 
+    // No try/catch: with fail_on_revert = false a reverted action is simply
+    // rolled back, and `show_metrics` reports calls vs reverts per action.
+
     function reserve(uint256 buyerSeed, uint256 unitSeed) external {
         address buyer = _buyer(buyerSeed);
         uint256 unitId = unitSeed % escrow.unitCount();
@@ -37,44 +48,51 @@ contract Handler is Test {
         deal(address(gel), buyer, price);
         vm.startPrank(buyer);
         gel.approve(address(escrow), price);
-        try escrow.reserve(unitId) {} catch {}
+        escrow.reserve(unitId);
         vm.stopPrank();
+        reservations++;
     }
 
     function closeSales() external {
-        try escrow.closeSales() {} catch {}
+        escrow.closeSales();
+        if (escrow.state() == ApartmentEscrow.State.Failed) failures++;
     }
 
     function approveStage(bytes32 report) external {
         vm.prank(inspector);
-        try escrow.approveStage(report) {} catch {}
+        escrow.approveStage(report);
     }
 
     function object(uint256 buyerSeed) external {
         vm.prank(_buyer(buyerSeed));
-        try escrow.object() {} catch {}
+        escrow.object();
+        if (escrow.stage(escrow.currentStage()).status == ApartmentEscrow.StageStatus.Pending) rejections++;
     }
 
     function releaseStage() external {
-        try escrow.releaseStage() {} catch {}
+        escrow.releaseStage();
+        releases++;
+        if (escrow.state() == ApartmentEscrow.State.Completed) completions++;
     }
 
     function withdraw() external {
         vm.prank(developer);
-        try escrow.withdraw() {} catch {}
+        escrow.withdraw();
     }
 
     function markFailed() external {
-        try escrow.markFailed() {} catch {}
+        escrow.markFailed();
+        failures++;
     }
 
     function claimRefund(uint256 buyerSeed) external {
         vm.prank(_buyer(buyerSeed));
-        try escrow.claimRefund() {} catch {}
+        escrow.claimRefund();
+        refunds++;
     }
 
     function passTime(uint256 secs) external {
-        vm.warp(block.timestamp + bound(secs, 1 hours, 20 days));
+        vm.warp(block.timestamp + bound(secs, 1 hours, 3 days));
     }
 }
 
@@ -93,8 +111,8 @@ contract InvariantTest is Test {
         c.nft = nft;
         c.developer = makeAddr("developer");
         c.inspector = makeAddr("inspector");
-        c.salesDeadline = block.timestamp + 7 days;
-        c.reviewPeriod = 3 days;
+        c.salesDeadline = block.timestamp + 2 days;
+        c.reviewPeriod = 1 days;
         c.prices = new uint256[](6);
         for (uint256 i; i < 6; ++i) {
             c.prices[i] = (100_000 + i * 17_333) * 1 ether;
@@ -107,13 +125,26 @@ contract InvariantTest is Test {
         c.stageBps[3] = 2_000;
         c.stageDeadlines = new uint64[](4);
         for (uint256 i; i < 4; ++i) {
-            c.stageDeadlines[i] = uint64(c.salesDeadline + (i + 1) * 30 days);
+            c.stageDeadlines[i] = uint64(c.salesDeadline + (i + 1) * 5 days);
         }
         escrow = new ApartmentEscrow(c);
         nft.addProject(address(escrow));
 
         handler = new Handler(escrow, gel, c.developer, c.inspector);
+        // Start every run with the goal already met (Nino, Giorgi, Ana each own one
+        // apartment), so the random calls spend their time on building, objections,
+        // releases, failure and refunds instead of an empty sale.
+        handler.reserve(0, 0);
+        handler.reserve(1, 1);
+        handler.reserve(2, 2);
         targetContract(address(handler));
+    }
+
+    /// Prints how far the random runs got (forge test --mt afterInvariant -vv).
+    function afterInvariant() public view {
+        console2.log("reservations", handler.reservations(), "releases", handler.releases());
+        console2.log("rejections", handler.rejections(), "refunds", handler.refunds());
+        console2.log("completions", handler.completions(), "failures", handler.failures());
     }
 
     /// Every token in the contract is accounted for: nothing appears or vanishes.
