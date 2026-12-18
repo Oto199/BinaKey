@@ -12,7 +12,7 @@ const LESSONS = [
   ["9", "Deployment", "forge script with per-chain config, encrypted keystore (no private key in .env), verified on Etherscan."],
   ["10", "dApp front-end", "This page: viem public and wallet clients, the approve-then-act flow, live events with watchContractEvent."],
   ["11", "Capstone & ecosystem", "The inspector is an oracle, so buyers get a veto. No proxy: rules can't change after people pay. Invariant tests."],
-  ["12", "The EVM", "Stage struct packed into one storage slot: one SSTORE instead of five."],
+  ["12", "The EVM", "The five small Stage fields share one storage slot: one SSTORE instead of five."],
 ];
 
 /// Every lesson, and where it lives in BinaKey.
