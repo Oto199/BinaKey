@@ -8,7 +8,7 @@ import { Logo } from "./components/Logo";
 import { Timeline } from "./components/Timeline";
 import { TxProvider } from "./components/Tx";
 import { Units } from "./components/Units";
-import { ESCROW, EXPLORER, PEOPLE, PROJECT, short } from "./config";
+import { BUILDING, ESCROW, EXPLORER, PEOPLE, PROJECT, short } from "./config";
 import { STATE, useProject } from "./useProject";
 import { useWallet } from "./useWallet";
 
@@ -53,6 +53,12 @@ export default function App() {
               <Building project={project} />
             </div>
             <div className="side">
+              {BUILDING && (
+                <motion.p className="bldg" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>
+                  <b>Building {BUILDING.id}</b>
+                  {BUILDING.note && <span>{BUILDING.note}</span>}
+                </motion.p>
+              )}
               <motion.p className="state" key={project?.state} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
                 <i className={`pill s${project?.state ?? 0}`} />
                 {project ? STATE_TEXT[project.state] : "Connecting to Sepolia…"}

@@ -7,6 +7,13 @@ export const ESCROW = (params.get("escrow") ??
   import.meta.env.VITE_ESCROW ??
   "0x82fa79060cB8c85DF883BE214124B844Be131Eef") as Address;
 
+// A big "Building A / B" label for Demo Day, so two buildings that look alike
+// can't be mixed up on stage. `?building=A` sets it; known addresses get one anyway.
+const KNOWN: Record<string, string> = { "0x59e54280c8c2fcf67546a957695f2b9c38e1fc81": "B" };
+const NOTES: Record<string, string> = { A: "Veto demo", B: "Refund demo" };
+const letter = (params.get("building") ?? KNOWN[ESCROW.toLowerCase()] ?? "").trim().toUpperCase().slice(0, 1);
+export const BUILDING = /^[A-Z]$/.test(letter) ? { id: letter, note: NOTES[letter] ?? "" } : null;
+
 // `?rpc=http://127.0.0.1:8545` points the page at a local anvil chain (Lesson 4).
 export const RPC: string = params.get("rpc") ?? import.meta.env.VITE_RPC ?? "https://ethereum-sepolia-rpc.publicnode.com";
 export const EXPLORER = "https://sepolia.etherscan.io";

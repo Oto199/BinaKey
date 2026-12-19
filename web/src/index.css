@@ -96,6 +96,9 @@ h2 { font-size: 22px; font-weight: 700; margin-bottom: 18px; }
 .art { position: relative; }
 .building { width: 100%; height: auto; display: block; }
 .stamp { font: 800 17px var(--sans); fill: var(--cream); letter-spacing: 0.04em; }
+.bldg { display: flex; align-items: baseline; gap: 14px; margin: 0 0 16px; }
+.bldg b { font-size: 30px; line-height: 1; padding: 8px 16px; border-radius: 10px; background: var(--brick); color: #14100e; font-weight: 800; letter-spacing: -0.01em; }
+.bldg span { font-size: 15px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brick-hi); }
 .state { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 14px; font-weight: 600; color: var(--cream); }
 .pill { width: 10px; height: 10px; border-radius: 3px; background: var(--brick); }
 .pill.s2 { background: var(--cream); }
