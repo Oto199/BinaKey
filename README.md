@@ -2,6 +2,8 @@
 
 **Pay for what's built, not for promises.** A milestone escrow for off-plan apartments on Ethereum.
 
+🏆 **1st place** at the HIGGS × TSU Ethereum & Smart Contracts Demo Day, December 2026 ([certificate](docs/certificate.webp))
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-d0603f.svg)](LICENSE)
 ![Solidity 0.8.34](https://img.shields.io/badge/Solidity-0.8.34-363636.svg)
 ![Foundry](https://img.shields.io/badge/built%20with-Foundry-f4ede6.svg)
@@ -140,6 +142,12 @@ Built solo by [Otar Kantidze](https://github.com/Oto199) for the HIGGS × TSU *E
 | 10 · dApp front-end | viem clients, approve-then-act flow, live events |
 | 11 · Capstone & ecosystem | Inspector as oracle with a buyer veto; no proxy; invariant tests |
 | 12 · The EVM | Struct packing: one SSTORE instead of five |
+
+## Award
+
+BinaKey took 1st place at the course Demo Day, organized by HIGGS and TSU KTIC.
+
+<img src="docs/certificate.webp" alt="Certificate awarded to Otar Kantidze: the project took 1st place" width="640">
 
 ## License
 
